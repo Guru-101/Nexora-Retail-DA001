@@ -1,0 +1,29 @@
+// DA-001 — DAX measures
+// Confirm table/column names against the model before reuse.
+
+Total Revenue = SUM(OrderItems[line_total_ngn])
+
+Total Orders = DISTINCTCOUNT(Orders[order_id])
+
+Average Order Value = DIVIDE([Total Revenue], [Total Orders])
+
+Total Quantity Sold = SUM(OrderItems[quantity])
+
+Unique Customers = DISTINCTCOUNT(Orders[customer_id])
+
+Total Payments = COUNTROWS(Payments)
+
+Orders With Payment = DISTINCTCOUNT(Payments[order_id])
+
+Payment Records = COUNTROWS(Payments)
+
+Orders With Multiple Payments =
+COALESCE(
+    COUNTROWS(
+        FILTER(
+            VALUES(Payments[order_id]),
+            CALCULATE(COUNTROWS(Payments)) > 1
+        )
+    ),
+    0
+)
